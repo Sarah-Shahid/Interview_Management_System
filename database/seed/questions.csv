@@ -1,0 +1,40 @@
+text,category,difficulty,min_yoe,max_yoe,tags,expected_points,follow_ups,estimated_minutes
+Walk me through your resume and a recent project you are proud of.,Warm-up,Easy,0,20,,Clear summary; relevant highlights,What was the hardest part?,5
+Why are you interested in this role?,Warm-up,Easy,0,20,,Specific and genuine motivation,,3
+Describe your current day-to-day responsibilities.,Warm-up,Easy,0,20,,Concrete tasks and ownership,,5
+Tell me about a time you disagreed with a teammate.,Warm-up,Medium,1,20,,Handled disagreement professionally,How was it resolved?,5
+What does GIL mean in Python and how does it affect concurrency?,Core Technical,Easy,0,2,Python,Mentions interpreter lock; threads vs processes,How would you work around it?,8
+Explain the difference between a list and a tuple in Python.,Core Technical,Easy,0,2,Python,Mutability; performance; use cases,,6
+What are Python decorators and when would you use one?,Core Technical,Medium,2,5,Python,Wraps a function; common uses like logging or auth,Write a simple example,10
+Explain Python's context managers and the `with` statement.,Core Technical,Medium,2,5,Python,Resource cleanup; __enter__/__exit__,,8
+How does Python's garbage collection work?,Core Technical,Hard,5,20,Python,Reference counting; cycle detector,,10
+Explain the GIL's impact on a CPU-bound multiprocessing workload.,Core Technical,Hard,5,20,Python,Mentions multiprocessing vs threading,,10
+What is the difference between `==` and `===` in JavaScript?,Core Technical,Easy,0,2,JavaScript,Type coercion vs strict equality,,5
+Explain closures in JavaScript with an example.,Core Technical,Medium,2,5,JavaScript,Lexical scope; retained variables,Give a practical use case,8
+What is the event loop in JavaScript?,Core Technical,Medium,2,5,JavaScript,Call stack; task queue; microtasks,,10
+Explain prototypal inheritance in JavaScript.,Core Technical,Hard,5,20,JavaScript,Prototype chain; differences from classical inheritance,,10
+What are Promises and how do they differ from callbacks?,Core Technical,Medium,2,5,JavaScript,Chaining; error handling,Explain async/await,8
+What is the difference between INNER JOIN and LEFT JOIN?,Core Technical,Easy,0,2,SQL,Matching rows vs all left rows with nulls,,6
+Explain the purpose of a database index.,Core Technical,Medium,2,5,SQL,Speeds reads; trade-off on writes,,8
+What is a transaction and what do ACID properties mean?,Core Technical,Medium,2,5,SQL,Atomicity consistency isolation durability,,10
+How would you design a schema for a many-to-many relationship?,Core Technical,Hard,5,20,SQL,Junction table; foreign keys; constraints,,10
+Explain the N+1 query problem and how to avoid it.,Core Technical,Hard,5,20,SQL,Eager loading; joins; batching,,10
+What is the virtual DOM in React and why is it used?,Core Technical,Easy,0,2,React,Diffing; avoids direct DOM manipulation,,6
+Explain the difference between state and props in React.,Core Technical,Easy,0,2,React,Owned vs passed data; immutability of props,,6
+What are React hooks and why were they introduced?,Core Technical,Medium,2,5,React,Reuse stateful logic without classes,Name a few built-in hooks,8
+Explain how useEffect's dependency array works.,Core Technical,Medium,2,5,React,Re-run conditions; cleanup function,,8
+How would you optimize a React app that re-renders too often?,Core Technical,Hard,5,20,React,Memoization; keys; splitting components,,10
+Design a URL shortener service. What are the key components?,Problem Solving,Medium,2,5,,Hashing/encoding; storage; collision handling,How would you scale reads?,15
+"Given a list of numbers, how would you find the two that sum to a target?",Problem Solving,Easy,0,2,Python,Hash map approach; time complexity,What is the time complexity?,10
+How would you detect a cycle in a linked list?,Problem Solving,Medium,2,5,,Two-pointer (Floyd's) approach,,10
+Design a rate limiter for an API.,Problem Solving,Hard,5,20,,Token bucket or sliding window; storage choice,How would you handle distributed instances?,15
+How would you debug a slow SQL query in production?,Problem Solving,Medium,2,5,SQL,EXPLAIN plan; indexes; query shape,,12
+Design the database schema for a simple e-commerce order system.,Problem Solving,Hard,5,20,SQL,Orders; items; customers; normalization,,15
+How would you implement debouncing for a search input in React?,Problem Solving,Medium,2,5,React,setTimeout/useRef approach; cleanup,,10
+"Given an array, write an approach to remove duplicates in place.",Problem Solving,Easy,0,2,JavaScript,Set-based or two-pointer approach,,8
+How would you design a caching layer for a read-heavy API?,Problem Solving,Hard,5,20,,Cache invalidation; TTL; consistency trade-offs,,15
+Walk through how you would approach a system outage at 2 a.m.,Problem Solving,Medium,2,5,,Triage; communication; rollback options,,10
+What questions do you have for us?,Wrap-up,Easy,0,20,,"Thoughtful, relevant questions",,5
+Where do you see yourself in the next few years?,Wrap-up,Easy,0,20,,Realistic growth and alignment with the role,,3
+What kind of team environment helps you do your best work?,Wrap-up,Easy,0,20,,Self-aware answer,,5
+Is there anything about the role that gives you pause?,Wrap-up,Medium,1,20,,"Honest, constructive concerns",,5
