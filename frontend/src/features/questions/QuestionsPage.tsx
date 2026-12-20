@@ -21,7 +21,7 @@ export function QuestionsPage() {
   function load() {
     setError(null);
     questionsApi
-      .list({ search })
+      .list({ search, page_size: 1000 })
       .then((page) => setItems(page.items))
       .catch((err) => setError(err instanceof ApiError ? err.message : "Could not load questions."));
   }
