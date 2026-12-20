@@ -4,6 +4,7 @@ import io
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
+from app.core.constants import QUESTION_CATEGORIES, QUESTION_DIFFICULTIES
 from app.models.question import Question
 from app.models.question_skill import QuestionSkill
 from app.repositories import question_repository
@@ -54,6 +55,10 @@ def import_csv(db: Session, raw: bytes) -> CsvImportResult:
                 follow_ups=row["follow_ups"].strip() or None,
                 estimated_minutes=_parse_int(row["estimated_minutes"]),
             )
+            if data.category not in QUESTION_CATEGORIES:
+                raise ValueError(f"category must be one of {QUESTION_CATEGORIES}")
+            if data.difficulty not in QUESTION_DIFFICULTIES:
+                raise ValueError(f"difficulty must be one of {QUESTION_DIFFICULTIES}")
         except (ValidationError, ValueError, KeyError) as exc:
             rejected.append(RejectedRow(row=row_number, reason=str(exc).splitlines()[0]))
             continue
