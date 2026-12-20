@@ -80,6 +80,9 @@ export function LiveSessionView({
   return (
     <div>
       <div className="flex items-center justify-between mb-4 text-sm text-text-secondary">
+        <div className="prog-track mb-4">
+        <div className="prog-fill" style={{ width: `${(askedOrSkipped / questions.length) * 100}%` }} />
+      </div>
         <span>
           Question {index + 1} of {questions.length} - {askedOrSkipped} covered
         </span>

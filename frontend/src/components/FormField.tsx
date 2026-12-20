@@ -24,7 +24,7 @@ export function FormField({
 }
 
 const fieldClass =
-  "w-full rounded-sm border border-border px-3 py-2 text-sm bg-surface focus-visible:outline-primary";
+  "w-full rounded-lg border-[1.5px] border-border px-3 py-2 text-sm bg-surface focus-visible:outline-primary";
 
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={fieldClass} {...props} />;

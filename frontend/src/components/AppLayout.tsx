@@ -3,8 +3,8 @@ import { useAuth } from "@/features/auth/AuthContext";
 import { Button } from "./Button";
 
 const navItemClass = ({ isActive }: { isActive: boolean }) =>
-  `block px-3 py-2 rounded-sm text-sm ${
-    isActive ? "bg-page text-primary font-medium" : "text-text-secondary hover:bg-page"
+  `block px-4 py-2 rounded-full text-sm ${
+    isActive ? "bg-tint text-primary font-semibold" : "text-text-secondary hover:bg-tint"
   }`;
 
 export function AppLayout() {
@@ -12,8 +12,9 @@ export function AppLayout() {
 
   return (
     <div className="min-h-screen flex">
+      <div className="rainbow-bar" aria-hidden="true" />
       <aside className="w-56 border-r border-border bg-surface p-4 flex flex-col">
-        <div className="text-lg font-semibold mb-6">Tech Recruit</div>
+      <div className="text-xl font-bold mb-6">Tech Recruit</div>
         <nav className="flex flex-col gap-1 flex-1">
           <NavLink to="/" end className={navItemClass}>
             Interviews
