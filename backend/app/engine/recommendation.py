@@ -5,7 +5,7 @@ logic stays testable and swappable (NFR-12).
 """
 
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 
 from app.core.constants import (
     BAND_TARGET_DIFFICULTY,
@@ -60,6 +60,8 @@ def _difficulty_fit(difficulty: str, target: str) -> float:
 def freshness_score(last_used_at: datetime | None, window_days: int, now: datetime) -> float:
     if last_used_at is None or window_days == 0:
         return 1.0
+    if last_used_at.tzinfo is None:  # MySQL DATETIME comes back without a timezone
+        last_used_at = last_used_at.replace(tzinfo=UTC)
     days_since = (now - last_used_at).days
     if days_since >= window_days:
         return 1.0
