@@ -26,14 +26,14 @@ export function FormField({
 const fieldClass =
   "w-full rounded-lg border-[1.5px] border-border px-3 py-2 text-sm bg-surface focus-visible:outline-primary";
 
-export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={fieldClass} {...props} />;
+export function TextInput({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
+  return <input className={`${fieldClass} ${className}`} {...props} />;
 }
 
-export function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={fieldClass} rows={4} {...props} />;
+export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea className={`${fieldClass} ${className}`} rows={4} {...props} />;
 }
 
-export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select className={fieldClass} {...props} />;
+export function Select({ className = "", ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
+  return <select className={`${fieldClass} ${className}`} {...props} />;
 }

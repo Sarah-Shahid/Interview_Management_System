@@ -51,7 +51,7 @@ export function UsersPage() {
     <div>
       <PageHeader title="Users" />
 
-      <form onSubmit={onCreate} className="bg-surface border border-border rounded-md p-4 mb-6 max-w-lg">
+      <form onSubmit={onCreate} className="bg-surface border border-border rounded-md p-4 mb-6 w-full">
         <h2 className="text-sm font-semibold mb-3">Add a user</h2>
         <div className="grid grid-cols-2 gap-3">
           <FormField label="Name">

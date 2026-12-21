@@ -5,16 +5,7 @@ import { ApiError } from "@/api/client";
 import { Button } from "@/components/Button";
 import { TextArea } from "@/components/FormField";
 import { useAutosave } from "@/hooks/useAutosave";
-
-function useElapsedMinutes(startTime: string | null): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  if (!startTime) return 0;
-  return Math.floor((now - new Date(startTime).getTime()) / 60000);
-}
+import { InterviewTimer } from "./InterviewTimer";
 
 export function LiveSessionView({
   interview,
@@ -28,7 +19,6 @@ export function LiveSessionView({
   const [ending, setEnding] = useState(false);
   const questions = interview.questions;
   const current: InterviewQuestion | undefined = questions[index];
-  const elapsed = useElapsedMinutes(interview.start_time);
 
   const [draft, setDraft] = useState({
     status: current?.status ?? "Pending",
@@ -87,7 +77,7 @@ export function LiveSessionView({
           Question {index + 1} of {questions.length} - {askedOrSkipped} covered
         </span>
         <span>
-          {elapsed} / {interview.length_minutes} min - {saveStatus === "saving" ? "Saving" : saveStatus === "saved" ? "Saved" : saveStatus === "error" ? "Not saved" : ""}
+          <InterviewTimer startTime={interview.start_time} lengthMinutes={interview.length_minutes} /> - {saveStatus === "saving" ? "Saving" : saveStatus === "saved" ? "Saved" : saveStatus === "error" ? "Not saved" : ""}
         </span>
       </div>
 
