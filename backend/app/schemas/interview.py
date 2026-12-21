@@ -1,6 +1,6 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.schemas.interview_question import InterviewQuestionOut
 
@@ -19,6 +19,14 @@ class InterviewOut(BaseModel):
     end_time: datetime | None
     candidate_name: str
     interviewer_name: str
+
+    @field_validator("start_time", "end_time")
+    @classmethod
+    def _mark_utc(cls, value: datetime | None) -> datetime | None:
+        # MySQL DATETIME drops the zone; all stored values are UTC.
+        if value is not None and value.tzinfo is None:
+            return value.replace(tzinfo=UTC)
+        return value
 
 
 class InterviewDetailOut(InterviewOut):
