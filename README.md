@@ -40,7 +40,7 @@ AI assistance is planned as an optional feature and is not implemented yet.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/Interview_Management_System.git
+git clone https://github.com/Sarah-Shahid/Interview_Management_System.git
 cd Interview_Management_System
 ```
 
