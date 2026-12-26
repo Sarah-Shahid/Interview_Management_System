@@ -135,8 +135,8 @@ it exists.)
 ### 3.3 Clone the project and configure `.env`
 
 ```bash
-git clone https://github.com/shuraimabdulaziz/SE_Proj.git
-cd SE_Proj
+git clone https://github.com/Sarah-Shahid/Interview_Management_System.git
+cd Interview_Management_System/
 cp .env.example .env          # on Windows: copy .env.example .env
 ```
 
@@ -525,7 +525,7 @@ with codes like `NOT_FOUND`, `FORBIDDEN`, `CONFLICT`, `INVALID_STATUS`,
 ## 9. Project layout
 
 ```
-SE_Proj/
+Interview_Management_System/
   .env.example          # template for .env — copy and fill in, never commit the real .env
   Docs/                  # PRD.md, TECH_STACK.md, SCHEMA.md, CLAUDE.md, OPERATIONS.md (this file), originals
   database/
