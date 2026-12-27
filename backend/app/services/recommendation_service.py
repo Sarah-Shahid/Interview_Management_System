@@ -18,7 +18,7 @@ from app.repositories import (
 from app.schemas.interview import RecommendationResult
 from app.schemas.interview_question import RecommendationReasons
 from app.services.interview_access import require_owner
-from app.services.interview_mapper import tags_from_str, to_detail_out
+from app.services.interview_mapper import to_detail_out
 
 
 def generate_recommendations(
@@ -31,7 +31,7 @@ def generate_recommendations(
     candidate = db.get(Candidate, interview.candidate_id)
     settings = settings_repository.get(db)
     weights = json.loads(settings.score_weights)
-    interview_tags = tags_from_str(interview.tech_stacks)
+    interview_tags = interview.tech_stacks
     interview_tags_lower = {t.lower() for t in interview_tags}
     now = datetime.now(UTC)
 
