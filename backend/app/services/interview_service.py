@@ -9,7 +9,6 @@ from app.repositories import candidate_repository, interview_repository
 from app.schemas.interview import InterviewCreate, InterviewUpdate
 from app.services import feedback_service
 from app.services.interview_access import require_owner
-from app.services.interview_mapper import tags_to_str
 
 
 def get_detail(db: Session, interview_id: int) -> Interview:
@@ -27,10 +26,10 @@ def create_interview(db: Session, data: InterviewCreate, user: User) -> Intervie
         candidate_id=data.candidate_id,
         interviewer_id=user.id,
         role=data.role,
-        tech_stacks=tags_to_str(data.tech_stacks),
         length_minutes=data.length_minutes,
         status="Scheduled",
     )
+    interview.set_tech_stacks(data.tech_stacks)
     interview_repository.create(db, interview)
     db.commit()
     return interview
@@ -45,7 +44,7 @@ def update_interview(
     if data.role is not None:
         interview.role = data.role
     if data.tech_stacks is not None:
-        interview.tech_stacks = tags_to_str(data.tech_stacks)
+        interview.set_tech_stacks(data.tech_stacks)
     if data.length_minutes is not None:
         interview.length_minutes = data.length_minutes
     db.commit()

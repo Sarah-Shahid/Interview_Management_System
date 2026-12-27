@@ -25,6 +25,7 @@ def _test_db_url() -> str:
 def _reset_schema(engine) -> None:
     tables = (
         "feedback",
+        "interview_skills",
         "interview_questions",
         "interviews",
         "question_skills",

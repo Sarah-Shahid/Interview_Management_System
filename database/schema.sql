@@ -50,7 +50,6 @@ CREATE TABLE interviews (
   candidate_id INT NOT NULL,
   interviewer_id INT NOT NULL,
   role VARCHAR(100) NOT NULL,
-  tech_stacks VARCHAR(500),
   length_minutes INT NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'Scheduled',
   start_time DATETIME,
@@ -62,6 +61,15 @@ CREATE TABLE interviews (
     ('Scheduled','In Progress','Completed','Cancelled')),
   CONSTRAINT ck_interviews_times CHECK (
     end_time IS NULL OR (start_time IS NOT NULL AND end_time >= start_time))
+);
+
+CREATE TABLE interview_skills (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  interview_id INT NOT NULL,
+  tech_stack_tag VARCHAR(50) NOT NULL,
+  CONSTRAINT uq_interview_tag UNIQUE (interview_id, tech_stack_tag),
+  CONSTRAINT fk_iskills_interview FOREIGN KEY (interview_id)
+    REFERENCES interviews(id) ON DELETE CASCADE
 );
 
 CREATE TABLE interview_questions (
