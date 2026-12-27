@@ -274,3 +274,9 @@ text,category,difficulty,min_yoe,max_yoe,tags,expected_points,follow_ups,estimat
 ```
 
 `tags` are separated by `;` and may be empty. Each row is validated like `POST /questions`. Valid rows are saved even if others fail. A row whose text already exists in the bank is rejected as a duplicate.
+
+## 5. Change in migration 0002
+
+`feedback.skill_ratings`, `strengths` and `gaps` moved to `feedback_skill_ratings` and
+`feedback_points`. `settings.score_weights` became `skill_weight`, `difficulty_weight` and
+`freshness_weight`. See `database/umayrah/`. The API shapes are unchanged.

@@ -134,3 +134,15 @@ Docs/        requirements, schema, tech stack and operations guide
 | Aliza Batool | 572908 |
 
 BESE-16, Fall 2026. Developed for the Software Engineering and CS-220 Database courses, with DataQuartz (NSTP) as the client.
+
+## Database: feedback and settings
+
+Files are in `database/umayrah/`. `alembic upgrade head` applies `01_schema.sql`.
+Run the others once, in order, from the project root:
+
+```
+mysql -u root -p tech_recruit -e "source database/umayrah/02_sample_data.sql"
+mysql -u root -p tech_recruit -e "source database/umayrah/03_view_trigger.sql"
+```
+
+`04_queries.sql`, `05_index.sql` and `06_transaction.sql` are demonstration scripts.
