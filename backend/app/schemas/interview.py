@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 from app.schemas.interview_question import InterviewQuestionOut
 
@@ -39,7 +40,7 @@ class InterviewCreate(BaseModel):
 
     candidate_id: int
     role: str = Field(min_length=1, max_length=100)
-    tech_stacks: list[str] = Field(min_length=1)
+    tech_stacks: list[Annotated[str, StringConstraints(max_length=50)]] = Field(min_length=1)
     length_minutes: int = Field(ge=1, le=480)
 
 
@@ -47,7 +48,9 @@ class InterviewUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     role: str | None = Field(default=None, min_length=1, max_length=100)
-    tech_stacks: list[str] | None = Field(default=None, min_length=1)
+    tech_stacks: list[Annotated[str, StringConstraints(max_length=50)]] | None = Field(
+        default=None, min_length=1
+    )
     length_minutes: int | None = Field(default=None, ge=1, le=480)
 
 

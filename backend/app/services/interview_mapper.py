@@ -9,15 +9,6 @@ from app.schemas.question import QuestionOut
 from app.services.question_service import question_to_out
 
 
-def tags_to_str(tags: list[str]) -> str:
-    cleaned = dict.fromkeys(t.strip() for t in tags if t.strip())
-    return ",".join(cleaned)
-
-
-def tags_from_str(value: str | None) -> list[str]:
-    return [t for t in (value or "").split(",") if t]
-
-
 def to_out(db: Session, interview: Interview) -> InterviewOut:
     candidate_name, interviewer_name = interview_repository.names_for(db, interview)
     return InterviewOut(
@@ -25,8 +16,7 @@ def to_out(db: Session, interview: Interview) -> InterviewOut:
         candidate_id=interview.candidate_id,
         interviewer_id=interview.interviewer_id,
         role=interview.role,
-        tech_stacks=tags_from_str(interview.tech_stacks),
-        length_minutes=interview.length_minutes,
+        tech_stacks=interview.tech_stacks,        length_minutes=interview.length_minutes,
         status=interview.status,
         start_time=interview.start_time,
         end_time=interview.end_time,

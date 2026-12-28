@@ -28,6 +28,7 @@ def _reset_schema(engine) -> None:
         "feedback_points",
         "feedback_skill_ratings",
         "feedback",
+        "interview_skills",
         "interview_questions",
         "interviews",
         "question_skills",

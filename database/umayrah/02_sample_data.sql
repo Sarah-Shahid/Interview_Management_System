@@ -8,12 +8,15 @@ INSERT INTO candidates (id, name, yoe) VALUES
  (9005,'Usman Ali',4),(9006,'Mahnoor Shah',8),(9007,'Hamza Iqbal',0),(9008,'Ayesha Noor',5),
  (9009,'Zain Abbas',7),(9010,'Fatima Zahra',3),(9011,'Omar Farooq',2),(9012,'Iqra Aslam',4);
 
-INSERT INTO interviews (id, candidate_id, interviewer_id, role, tech_stacks,
+INSERT INTO interviews (id, candidate_id, interviewer_id, role,
   length_minutes, status, start_time, end_time)
-SELECT id, id, 9001, 'Backend Engineer', 'Python,SQL', 45, 'Completed',
+SELECT id, id, 9001, 'Backend Engineer', 45, 'Completed',
   TIMESTAMP('2026-12-01 10:00:00') + INTERVAL (id - 9001) DAY,
   TIMESTAMP('2026-12-01 10:45:00') + INTERVAL (id - 9001) DAY
 FROM candidates WHERE id BETWEEN 9001 AND 9012;
+
+INSERT INTO interview_skills (interview_id, tech_stack_tag)
+SELECT id, 'Python' FROM interviews WHERE id BETWEEN 9001 AND 9012;
 
 -- Interviews 9011 and 9012 deliberately have no feedback.
 INSERT INTO feedback (id, interview_id, overall_rating, final_text) VALUES
