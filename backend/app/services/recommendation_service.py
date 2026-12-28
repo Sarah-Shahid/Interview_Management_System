@@ -1,4 +1,3 @@
-import json
 from datetime import UTC, datetime
 
 from sqlalchemy.orm import Session
@@ -30,7 +29,11 @@ def generate_recommendations(
 
     candidate = db.get(Candidate, interview.candidate_id)
     settings = settings_repository.get(db)
-    weights = json.loads(settings.score_weights)
+    weights = {
+        "skill": settings.skill_weight,
+        "difficulty": settings.difficulty_weight,
+        "freshness": settings.freshness_weight,
+    }
     interview_tags = interview.tech_stacks
     interview_tags_lower = {t.lower() for t in interview_tags}
     now = datetime.now(UTC)

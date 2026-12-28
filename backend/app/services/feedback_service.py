@@ -1,11 +1,10 @@
-import json
 from collections import defaultdict
 
 from sqlalchemy.orm import Session
 
 from app.core.constants import GAP_THRESHOLD, STRENGTH_THRESHOLD
 from app.core.errors import NotFoundError
-from app.models.feedback import Feedback
+from app.models.feedback import Feedback, FeedbackPoint, FeedbackSkillRating
 from app.models.interview import Interview
 from app.repositories import feedback_repository, question_repository
 from app.schemas.feedback import FeedbackOut, FeedbackUpdate
@@ -45,15 +44,26 @@ def _template_text(db: Session, interview: Interview, averages: dict[str, float]
     return "\n".join(lines)
 
 
+def _points(point_type: str, texts: list[str]) -> list[FeedbackPoint]:
+    cleaned = [t for t in texts if t.strip()]
+    return [
+        FeedbackPoint(point_type=point_type, position=n, point_text=t)
+        for n, t in enumerate(cleaned, start=1)
+    ]
+
+
+def _texts(feedback: Feedback, point_type: str) -> list[str]:
+    return [p.point_text for p in feedback.points if p.point_type == point_type]
+
+
 def build_draft(db: Session, interview: Interview) -> Feedback:
     averages = _skill_averages(db, interview)
     strengths = [s for s, a in averages.items() if a >= STRENGTH_THRESHOLD]
     gaps = [s for s, a in averages.items() if a < GAP_THRESHOLD]
     feedback = Feedback(
         interview_id=interview.id,
-        skill_ratings=json.dumps({s: round(a, 2) for s, a in averages.items()}),
-        strengths="\n".join(strengths),
-        gaps="\n".join(gaps),
+        skills=[FeedbackSkillRating(skill=s, rating=round(a, 2)) for s, a in averages.items()],
+        points=_points("Strength", strengths) + _points("Gap", gaps),
         overall_rating=None,
         final_text=_template_text(db, interview, averages),
         ai_assisted=False,
@@ -65,9 +75,9 @@ def _to_out(feedback: Feedback) -> FeedbackOut:
     return FeedbackOut(
         id=feedback.id,
         interview_id=feedback.interview_id,
-        skill_ratings=json.loads(feedback.skill_ratings or "{}"),
-        strengths=[s for s in (feedback.strengths or "").splitlines() if s],
-        gaps=[g for g in (feedback.gaps or "").splitlines() if g],
+        skill_ratings={s.skill: s.rating for s in feedback.skills},
+        strengths=_texts(feedback, "Strength"),
+        gaps=_texts(feedback, "Gap"),
         overall_rating=feedback.overall_rating,
         final_text=feedback.final_text,
         ai_assisted=feedback.ai_assisted,
@@ -85,8 +95,7 @@ def save_feedback(db: Session, interview_id: int, data: FeedbackUpdate) -> Feedb
     feedback = feedback_repository.get_by_interview(db, interview_id)
     if feedback is None:
         raise NotFoundError("Feedback has not been generated for this interview yet.")
-    feedback.strengths = "\n".join(data.strengths)
-    feedback.gaps = "\n".join(data.gaps)
+    feedback.points = _points("Strength", data.strengths) + _points("Gap", data.gaps)
     feedback.overall_rating = data.overall_rating
     feedback.final_text = data.final_text
     feedback.ai_assisted = data.ai_assisted

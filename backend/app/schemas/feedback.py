@@ -1,4 +1,8 @@
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Annotated
+
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+
+Point = Annotated[str, StringConstraints(max_length=500)]
 
 
 class FeedbackOut(BaseModel):
@@ -17,8 +21,8 @@ class FeedbackOut(BaseModel):
 class FeedbackUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    strengths: list[str]
-    gaps: list[str]
+    strengths: list[Point]
+    gaps: list[Point]
     overall_rating: int = Field(ge=1, le=5)
     final_text: str = Field(min_length=1, max_length=15000)
     ai_assisted: bool = False
